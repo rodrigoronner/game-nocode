@@ -257,7 +257,7 @@ func _update_preview() -> void:
 		var chosen: String = _buttons[part][id].tooltip_text
 		if part in [&"material", &"visor", &"flame"]:
 			for swatch in _buttons[part]:
-				_buttons[part][swatch].text = "✓" if swatch == id else ""
+				_buttons[part][swatch].text = "√" if swatch == id else ""
 		_labels[part][0].text = "%s · %s" % [_labels[part][1], chosen]
 	_save_button.disabled = _draft == PlayerData.get_skin()
 

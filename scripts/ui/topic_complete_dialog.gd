@@ -70,7 +70,7 @@ func open() -> void:
 	_message.text += " O que deseja fazer agora?" if _next_topic != null else " Todos os assuntos estão concluídos!"
 	badge_icon.texture = topic.icon
 	badge_icon.visible = topic.icon != null
-	badge_text.text = "★ Você ganhou o distintivo “%s”. Ele fica guardado no seu Perfil." % topic.title
+	badge_text.text = "Você ganhou o distintivo “%s”. Ele fica guardado no seu Perfil." % topic.title
 	next_button.visible = _next_topic != null
 	if _next_topic != null:
 		next_button.text = "Próximo: %s" % _next_topic.title

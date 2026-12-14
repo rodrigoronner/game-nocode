@@ -50,7 +50,7 @@ func _run() -> void:
 	await process_frame
 	var host = tablet.get_node("ScreenCenter/Screen/Content/MissionHost")
 	assert(tablet.visible and mission.get_parent() == host)
-	assert(mission.size == host.size and mission.position == Vector2.ZERO)
+	assert((mission.size * mission.scale).is_equal_approx(host.size) and mission.position == Vector2.ZERO)
 	assert(not player.is_physics_processing())
 	assert(not world.get_node("CanvasLayer/TaskProgressHud").visible)
 	assert(slot.get_node_or_null("InspectionOverlay") == null)

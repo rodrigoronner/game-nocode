@@ -39,6 +39,7 @@ var _pending_completion: StudyTask
 var _current_room: StringName
 var _badge_notice: Control
 var _topic_dialog: Control
+var _menu_button: Button
 var _pending_badge: StudyDiscipline
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -60,6 +61,7 @@ func _ready() -> void:
 	SoundEffects.set_world_ambience_enabled(true)
 	tablet.visibility_changed.connect(_refresh_hud_visibility)
 	pause_menu.visibility_changed.connect(_refresh_hud_visibility)
+	_menu_button = _build_menu_button()
 	_badge_notice = DISCIPLINE_BADGE_NOTICE.instantiate()
 	add_child(_badge_notice)
 	StudySession.discipline_badge_earned.connect(_on_discipline_badge_earned)
@@ -81,9 +83,30 @@ func _ready() -> void:
 	for slot in get_tree().get_nodes_in_group("study_task_slots"):
 		slot.open_requested.connect(_open_task)
 
+# Saída visível para quem não conhece o atalho Esc.
+func _build_menu_button() -> Button:
+	var button := Button.new()
+	button.name = "MenuButton"
+	button.text = "Menu (Esc)"
+	button.theme = preload("res://assets/ui/netbot_theme.tres")
+	button.add_theme_font_override("font", ThemeDB.fallback_font)
+	button.add_theme_font_size_override("font_size", 22)
+	button.focus_mode = Control.FOCUS_NONE
+	button.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	button.offset_left = -204
+	button.offset_right = -24
+	button.offset_top = 24
+	button.offset_bottom = 80
+	button.pressed.connect(func() -> void:
+		if not tablet.visible and not pause_menu.visible and not get_tree().paused:
+			pause_menu.open_pause())
+	get_parent().add_child.call_deferred(button)
+	return button
+
 func _refresh_hud_visibility() -> void:
 	var map_visible := not tablet.visible and not pause_menu.visible
 	task_progress_hud.visible = map_visible
+	_menu_button.visible = map_visible
 	if map_visible and _pending_badge != null:
 		_badge_notice.show_badge(_pending_badge)
 		_pending_badge = null

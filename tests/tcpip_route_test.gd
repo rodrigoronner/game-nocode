@@ -41,16 +41,17 @@ func _run() -> void:
 		if not _check_rooms(world, route, index):
 			quit(1)
 			return
-		if not hud.visible or hud.text != "Siga para a sala %02d" % (index + 1):
-			push_error("O caminho deve indicar a sala %02d a partir da sala anterior." % (index + 1))
+		var objective := "Objetivo: sala %02d · %s" % [index + 1, session.current_topic().tasks[index].title]
+		if not hud.visible or hud.text != objective:
+			push_error("O objetivo deve indicar a sala %02d a partir da sala anterior." % (index + 1))
 			quit(1)
 			return
 		player.global_position = ROOMS[index][1]
 		await physics_frame
 		await process_frame
 		await process_frame
-		if hud.visible:
-			push_error("O caminho deve terminar ao entrar na sala %02d." % (index + 1))
+		if not route._path.is_empty() or not hud.visible:
+			push_error("Na sala %02d o caminho termina e o objetivo continua visível." % (index + 1))
 			quit(1)
 			return
 		assert(room_panel.visible and not room_panel.message_label.text.is_empty())

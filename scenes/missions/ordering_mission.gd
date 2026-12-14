@@ -20,11 +20,13 @@ func _configure() -> void:
 func _ready() -> void:
 	_configure()
 	setup(mission_title, concept)
+	use_cards()
 	_sequence = make_label("", 15)
 	_sequence.add_theme_color_override("font_color", ACCENT)
 	interaction.add_child(_sequence)
 	_question = make_label("", 16)
 	interaction.add_child(_question)
+	make_card(_question, Color("15384a"), ACCENT)
 
 	options.resize(steps.size())
 	var order: Array = ChallengeSession.shuffled(scope, range(steps.size()))

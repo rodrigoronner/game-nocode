@@ -155,12 +155,12 @@ func _send_train() -> void:
 		return
 	await _travel_to_station(_selected_track)
 	_step += 1
-	_travel.text = "✓ Trem chegou a %s" % _stations[_selected_track].replace("\n", " ")
+	_travel.text = "√ Trem chegou a %s" % _stations[_selected_track].replace("\n", " ")
 	_status.text = "Resposta recebida. Configure o próximo trilho."
 	_status.add_theme_color_override("font_color", Color("7ff0a4"))
 	queue_redraw()
 	if _step == _route.size():
-		_travel.text = "✓ ENDEREÇO RESOLVIDO — SITE ENTREGUE"
+		_travel.text = "√ ENDEREÇO RESOLVIDO — SITE ENTREGUE"
 		_status.text = "A cadeia DNS foi percorrida sem timeout."
 		mentor_message.emit("Excelente! Você guiou a consulta do servidor raiz até o servidor autoritativo e o site.", 4.0)
 		completed.emit()

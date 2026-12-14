@@ -17,6 +17,10 @@ const StationMinimap := preload("res://scenes/tablet/station_minimap.gd")
 
 var _active_mission: Control
 var _replay_button: Button
+var _mission_scale := Vector2.ONE
+# Ampliação das atividades, limitada pelo espaço da tela base (1920×1080).
+const MAX_MISSION_ZOOM := 1.45
+const MISSION_AREA := Vector2(1700, 880)
 
 @onready var map_button: Button = %MapButton
 @onready var status_label: Label = %StatusLabel
@@ -250,11 +254,17 @@ func open_mission(mission: Control) -> void:
 		and task_id != &"" and StudySession.task_state(task_id) == &"completed"
 	)
 	$ScreenCenter/Screen/Content/Body.hide()
-	_mission_host.custom_minimum_size = _default_mission_size.max(mission.custom_minimum_size)
+	var design := _default_mission_size.max(mission.custom_minimum_size)
+	var zoom := maxf(1.0, minf(MAX_MISSION_ZOOM, minf(MISSION_AREA.x / design.x, MISSION_AREA.y / design.y)))
+	_mission_scale = mission.scale
+	_mission_host.custom_minimum_size = design * zoom
 	_mission_host.show()
 	if mission.get_parent() != _mission_host:
 		mission.reparent(_mission_host)
+	mission.set_anchors_preset(Control.PRESET_TOP_LEFT)
 	mission.position = Vector2.ZERO
+	mission.size = design
+	mission.scale = Vector2.ONE * zoom
 	mission.show()
 	# O tablet oferece o botão de fechar; evita dois X para a mesma tela.
 	var local_close := mission.get_node_or_null("CloseButton")
@@ -278,6 +288,7 @@ func _replay_mission() -> void:
 func _leave_mission() -> void:
 	if is_instance_valid(_active_mission):
 		_active_mission.hide()
+		_active_mission.scale = _mission_scale
 	_active_mission = null
 	_replay_button.hide()
 	_mission_host.hide()

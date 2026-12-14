@@ -269,7 +269,7 @@ func _refresh() -> void:
 		if available:
 			_prompt.text = "[E] INSPECIONAR ESTEIRA" if _inspection_station else "[E] ABRIR ATIVIDADE"
 	if _task_beacon != null:
-		_task_beacon.text = "✓" if state == &"completed" else ("!" if available else "–")
+		_task_beacon.text = "√" if state == &"completed" else ("!" if available else "–")
 		_task_beacon.modulate = Color("8eeac0") if state == &"completed" else (Color.WHITE if available else Color("8195a2"))
 	if _equipment_sprite != null:
 		_equipment_sprite.modulate = Color.WHITE if available else Color("8496a1")

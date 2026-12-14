@@ -12,15 +12,15 @@ const TEAL := Color("#8eeac6")
 const LINE := Color("#285461")
 
 const TOPIC_STATES := {
-	&"not_started": ["○", "Não iniciado", MUTED],
-	&"in_progress": ["◐", "Em andamento", CYAN],
-	&"completed": ["✓", "Concluído", TEAL],
+	&"not_started": ["•", "Não iniciado", MUTED],
+	&"in_progress": ["»", "Em andamento", CYAN],
+	&"completed": ["√", "Concluído", TEAL],
 	&"unavailable": ["—", "Em breve", MUTED],
 }
 const TASK_STATES := {
-	&"locked": ["▪", "Bloqueada", MUTED],
+	&"locked": ["–", "Bloqueada", MUTED],
 	&"available": ["›", "Disponível", CYAN],
-	&"completed": ["✓", "Concluída", TEAL],
+	&"completed": ["√", "Concluída", TEAL],
 	&"unavailable": ["—", "Em breve", MUTED],
 }
 
@@ -377,10 +377,10 @@ func _launch() -> void:
 
 func _discipline_state(summary: Dictionary) -> Array:
 	if summary.earned:
-		return ["★", "Badge conquistada", GOLD]
+		return ["*", "Badge conquistada", GOLD]
 	if summary.total == 0:
 		return ["—", "Badge indisponível", MUTED]
-	return ["◇", "Badge bloqueada", MUTED]
+	return ["–", "Badge bloqueada", MUTED]
 
 
 func _action(text: String, callback: Callable, primary: bool = false) -> Button:

@@ -54,7 +54,7 @@ func _run() -> void:
 		assert(mission._rows[index].position == row_positions[index])
 	assert(mission._stage == 4)
 	assert(session.task_state(TASK_ID) == &"completed")
-	assert(slot.get_node("TaskBeacon").text == "✓")
+	assert(slot.get_node("TaskBeacon").text == "√")
 	assert("roteador" in mission._feedback.text and "servidor" in mission._feedback.text)
 	mission._replay.pressed.emit()
 	assert(mission._stage == 0 and not mission._guided)

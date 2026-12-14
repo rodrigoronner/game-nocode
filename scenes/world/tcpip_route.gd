@@ -108,16 +108,23 @@ func _ready() -> void:
 	_destination.name = "RouteDestination"
 	_destination.anchor_left = 0.5
 	_destination.anchor_right = 0.5
-	_destination.anchor_top = 1.0
-	_destination.anchor_bottom = 1.0
-	_destination.offset_left = -160
-	_destination.offset_right = 160
-	_destination.offset_top = -44
-	_destination.offset_bottom = -12
+	_destination.offset_left = -430
+	_destination.offset_right = 430
+	_destination.offset_top = 24
+	_destination.offset_bottom = 70
+	_destination.add_theme_stylebox_override("normal", _objective_style())
 	_destination.hide()
 
 	StudySession.progress_changed.connect(_refresh)
 	_refresh()
+
+func _objective_style() -> StyleBoxFlat:
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color("0b1925e6")
+	style.border_color = Color("5bdcde")
+	style.set_border_width_all(2)
+	style.set_corner_radius_all(6)
+	return style
 
 func _add_gate(slot: StringName, first: Vector2i, last: Vector2i, inward: Vector2i) -> void:
 	var body := StaticBody2D.new()
@@ -192,8 +199,10 @@ func _refresh() -> void:
 
 	var next := StudySession.next_available_task()
 	_target_slot = next.map_slot if next != null else &""
-	var direction := "Siga para a sala %02d" if StudySession.current_topic().sequential else "Sugestão: sala %02d"
-	_destination.text = direction % _number_by_slot[_target_slot] if next != null else ""
+	var direction := "Objetivo: sala %02d · %s" if StudySession.current_topic().sequential else "Sugestão: sala %02d · %s"
+	_destination.text = direction % [_number_by_slot[_target_slot], next.title] if next != null else ""
+	if next == null:
+		_destination.hide()
 	_from = Vector2i(-1, -1)
 	_path.clear()
 	_update_path()
@@ -202,7 +211,8 @@ func _physics_process(_delta: float) -> void:
 	_update_path()
 	var show_guide := not _path.is_empty() and not get_tree().paused and not _tablet.visible
 	_guide.visible = show_guide
-	_destination.visible = show_guide
+	# O objetivo continua visível dentro da sala, onde o caminho já não aparece.
+	_destination.visible = _target_slot != &"" and not get_tree().paused and not _tablet.visible
 
 func _update_path() -> void:
 	var from := _floor.local_to_map(_floor.to_local(_player.global_position))

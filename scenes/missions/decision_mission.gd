@@ -21,12 +21,14 @@ func _configure() -> void:
 func _ready() -> void:
 	_configure()
 	setup(mission_title, concept)
+	use_cards()
 	_progress = make_label("", 16)
 	_progress.add_theme_color_override("font_color", ACCENT)
 	interaction.add_child(_progress)
 	_request = make_label("")
 	_request.custom_minimum_size.y = 48
 	interaction.add_child(_request)
+	make_card(_request, Color("15384a"), ACCENT)
 
 	var actions := HFlowContainer.new()
 	actions.add_theme_constant_override("h_separation", 8)

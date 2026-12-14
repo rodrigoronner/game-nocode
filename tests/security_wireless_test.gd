@@ -56,7 +56,7 @@ func _check_fits(mission: Control, task: StudyTask, shot: String) -> void:
 	await process_frame
 	await process_frame
 	var height: float = mission.get_node("Center/Content").get_combined_minimum_size().y
-	_check(height <= 460.0, "%s passou da altura: %d (%s)" % [task.title, height, shot])
+	_check(height <= 560.0, "%s passou da altura: %d (%s)" % [task.title, height, shot])
 	if DisplayServer.get_name() != "headless":
 		await RenderingServer.frame_post_draw
 		root.get_texture().get_image().save_png(OS.get_environment("SHOTS") + "/%s_%s.png" % [task.id, shot])

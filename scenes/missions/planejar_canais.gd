@@ -21,6 +21,7 @@ var _map: Control
 func _ready() -> void:
 	setup("Canais de Wi-Fi",
 		"Canal é a “faixa” de rádio do Wi-Fi. Dois aparelhos próximos no mesmo canal se atrapalham, como duas pessoas falando ao mesmo tempo.")
+	use_cards()
 	_map = Control.new()
 	_map.custom_minimum_size = Vector2(WIDTH, 162)
 	_map.draw.connect(_draw_map)
@@ -29,6 +30,7 @@ func _ready() -> void:
 	_question = make_label("", 17)
 	_question.custom_minimum_size.y = 48
 	interaction.add_child(_question)
+	make_card(_question, Color("15384a"), ACCENT)
 
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 10)

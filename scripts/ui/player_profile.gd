@@ -176,7 +176,7 @@ func _refresh() -> void:
 func _add_discipline_badge(discipline: StudyDiscipline, summary: Dictionary, focused_key: String) -> void:
 	var earned: bool = summary.earned
 	var title := "Conclusão de %s" % discipline.title
-	var status := "✓ Conquistada" if earned else "Bloqueada"
+	var status := "√ Conquistada" if earned else "Bloqueada"
 	var detail := "%s\nDisciplina: %s\nRequisito: conclua todos os assuntos obrigatórios da disciplina.\n%s · %d de %d assuntos obrigatórios concluídos." % [
 		title, discipline.title, status, summary.completed, summary.total,
 	]
