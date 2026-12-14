@@ -371,3 +371,14 @@ mostra o distintivo do assunto e oferece próximo assunto, escolha de assunto ou
 Usa `PROCESS_MODE_ALWAYS`, e o teste correspondente clica nos botões de verdade.
 
 A badge da disciplina agora exige os quatro assuntos. Badges já gravadas são preservadas.
+
+## Leitura, orientação e ambientação das salas — 2026-12-14
+
+- `tablet_menu.gd` amplia a atividade aberta em até 1,45× (`MAX_MISSION_ZOOM`).
+- As atividades guiadas usam `use_cards()` do painel para separar explicação, pergunta e retorno.
+- O mapa mostra o objetivo no topo e um botão **Menu (Esc)**.
+- `scripts/world/room_ambience.gd` é só visual. `modular_world_setup.gd` cria um por sala com
+  atividade no assunto atual, usando as células calculadas por `tcpip_route.gd`. A cor vem de
+  `COLORS`, por assunto. Salas fora da tela não são redesenhadas.
+- Os textos usam a fonte padrão do jogo; antes de usar um símbolo novo, confira se ela o tem
+  (na web não há fonte de reserva do sistema).

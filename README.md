@@ -79,7 +79,9 @@ As atividades de Segurança de Redes e Redes sem Fio são guiadas: apresentam os
 - Ao concluir todas as atividades de um assunto, o jogo mostra uma mensagem com o distintivo conquistado e as opções de seguir para o próximo assunto, escolher outro ou ficar no mapa.
 - Os distintivos de assunto ficam no **Perfil**.
 - A badge da disciplina exige os quatro assuntos.
-- **Esc** abre a pausa, com as opções de voltar ao menu ou sair.
+- **Esc**, ou o botão **Menu (Esc)** no mapa, abre a pausa, com as opções de voltar ao menu ou sair.
+- O objetivo atual aparece no topo do mapa.
+- As salas com atividade têm ambientação própria, com cor por assunto, placa e brilho no terminal; ficam verdes ao concluir.
 
 O progresso é salvo localmente, por aparelho (ou por navegador, na versão web). Não há identificação de jogador nem histórico de tentativas.
 
@@ -158,7 +160,7 @@ python3 -m http.server 8060 --bind 127.0.0.1 --directory ../game-nocode-web   # 
 cd ../game-nocode-web && npx vercel deploy --prod                             # publicação
 ```
 
-O projeto no Vercel não está ligado ao GitHub: um `git push` não atualiza o site. Limitações conhecidas na web: alguns símbolos de estado aparecem como quadradinhos e o botão de sair não fecha a aba.
+O projeto no Vercel não está ligado ao GitHub: um `git push` não atualiza o site. Limitação conhecida na web: o botão de sair não fecha a aba.
 
 ### Modo multiplayer LAN (requer Go e Docker)
 

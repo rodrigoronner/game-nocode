@@ -1,5 +1,7 @@
 extends Node
 
+const RoomAmbience := preload("res://scripts/world/room_ambience.gd")
+
 func _ready() -> void:
 	var layout := get_node("../MapLayout") as Node2D
 	var entities := get_node("../Entities") as Node2D
@@ -24,6 +26,7 @@ func _ready() -> void:
 			var bounds: Rect2 = slot.floor_bounds(anchor.floor_bounds)
 			if bounds.has_area():
 				_add_task_floor(slot, bounds)
+				_add_ambience(slot, anchor.slot_id)
 	var top_left := get_node("../MapTopLeft") as Marker2D
 	var bottom_right := get_node("../MapBottomRight") as Marker2D
 	var camera := get_node("../Entities/player/Player/Camera2D") as Camera2D
@@ -31,6 +34,15 @@ func _ready() -> void:
 	camera.limit_top = roundi(top_left.global_position.y)
 	camera.limit_right = roundi(bottom_right.global_position.x)
 	camera.limit_bottom = roundi(bottom_right.global_position.y)
+
+# Só as salas com atividade no assunto atual têm área conhecida pelo guia.
+func _add_ambience(slot: Node2D, slot_id: StringName) -> void:
+	var guide := get_node_or_null("../TcpIpRoute")
+	if guide == null or not guide._room_cells.has(slot_id):
+		return
+	var ambience := RoomAmbience.new()
+	ambience.setup(get_node("../MapLayout/Floor") as TileMapLayer, guide._room_cells[slot_id])
+	slot.add_child(ambience)
 
 func _add_task_floor(slot: Node2D, bounds: Rect2) -> void:
 	var platform := Polygon2D.new()
