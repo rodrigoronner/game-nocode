@@ -1,5 +1,7 @@
 # NETBOT
 
+**▶ [Jogar no navegador](https://netbot-ten.vercel.app)** — modo história, sem instalar nada.
+
 Jogo educacional 2D top-down para o ensino de Redes de Computadores, desenvolvido com o motor **Godot**. O jogador controla um pequeno robô que percorre o interior de uma placa-mãe vista de cima — corredores são trilhas, salas são chips, switches e roteadores — resolvendo problemas de rede reais por meio de missões, um terminal estilo Linux e um painel de topologia.
 
 O projeto é o produto prático de uma pesquisa sobre o uso de ferramentas de desenvolvimento de jogos de baixo código/no-code como estratégia de gamificação para disciplinas de Redes de Computadores.
