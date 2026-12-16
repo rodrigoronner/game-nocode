@@ -10,7 +10,9 @@ config_version=5
 
 [application]
 
-config/name="Duardoalv"
+config/name="NETBOT"
+config/use_custom_user_dir=true
+config/custom_user_dir_name="Godot/app_userdata/Duardoalv"
 config/description="Jogo educacional top-down NETBOT"
 run/main_scene="uid://00xwlk2bik0c"
 config/features=PackedStringArray("4.7", "GL Compatibility")
